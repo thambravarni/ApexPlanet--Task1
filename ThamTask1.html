@@ -1,0 +1,699 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>TAKE IT NOW — where u wear the perfect outfit</title>
+<style>
+  :root{
+    --accent:#ff6f3c;
+    --accent-dark:#e55a2b;
+    --bg:#f5f6f8;
+    --card:#ffffff;
+    --muted:#666;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    background:var(--bg);
+    color:#222;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* Header */
+  header{
+    background:linear-gradient(90deg,var(--accent), #ff9a6f);
+    color:white;
+    padding:18px 20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    position:sticky;
+    top:0;
+    z-index:20;
+    box-shadow:0 4px 14px rgba(0,0,0,0.08);
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .logo{
+    width:56px;height:56px;border-radius:10px;
+    background:linear-gradient(135deg,#fff2ea55,rgba(255,255,255,0.12));
+    display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;
+    box-shadow:0 6px 16px rgba(0,0,0,0.08);
+    font-size:18px;
+  }
+  .brand h1{margin:0;font-size:18px;letter-spacing:0.2px}
+  .brand p{margin:0;font-size:12px;opacity:0.95}
+
+  /* Search / nav area */
+  .header-right{display:flex;align-items:center;gap:12px}
+  .search{
+    display:flex;align-items:center;background:white;padding:8px;border-radius:8px;min-width:260px;
+  }
+  .search input{border:0;outline:0;font-size:14px;width:100%}
+  .bag-btn{
+    position:relative;background:transparent;border:0;color:white;cursor:pointer;font-size:18px;
+    display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;
+  }
+  .bag-badge{
+    position:absolute;top:6px;right:6px;background:#111;color:white;font-size:12px;padding:2px 6px;border-radius:999px;
+    line-height:1;
+  }
+
+  /* Main layout */
+  .container{max-width:1200px;margin:22px auto;padding:0 18px}
+  .hero{
+    display:flex;gap:18px;align-items:center;margin-bottom:18px;
+  }
+  .hero-left{
+    flex:1;background:linear-gradient(180deg, #fff,#fff);padding:20px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.04);
+  }
+  .hero h2{margin:0 0 8px 0}
+  .hero p{margin:0;color:var(--muted)}
+  .hero-right img{width:200px;border-radius:12px;box-shadow:0 10px 20px rgba(0,0,0,0.06)}
+
+  /* Products grid */
+  .product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin-top:18px}
+  .card{background:var(--card);padding:12px;border-radius:12px;box-shadow:0 6px 18px rgba(13,13,13,0.04);display:flex;flex-direction:column;gap:8px}
+  .card img{width:100%;height:180px;object-fit:cover;border-radius:8px}
+  .card h3{font-size:16px;margin:0}
+  .meta{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .price{color:var(--accent);font-weight:700}
+  .old{color:#999;text-decoration:line-through;font-size:13px}
+  .tags{font-size:12px;color:var(--muted)}
+  .card .actions{margin-top:auto;display:flex;gap:8px;align-items:center}
+  .btn{padding:8px 12px;border-radius:8px;border:0;cursor:pointer;font-weight:600}
+  .btn-buy{background:var(--accent);color:white}
+  .btn-bag{background:#fff;border:1px solid #eee;color:#333}
+  .selects{display:flex;gap:6px;flex-wrap:wrap}
+
+  /* Cart modal */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);display:none;align-items:center;justify-content:center;z-index:50}
+  .cart-modal{background:white;width:min(920px,95%);max-height:90vh;overflow:auto;border-radius:12px;padding:18px}
+  .cart-header{display:flex;justify-content:space-between;align-items:center}
+  .cart-list{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+  .cart-item{display:flex;gap:12px;align-items:center}
+  .cart-item img{width:90px;height:90px;object-fit:cover;border-radius:8px}
+  .qty{display:flex;align-items:center;gap:8px}
+  .stepper{display:flex;align-items:center;gap:6px}
+  .small{font-size:13px;color:var(--muted)}
+
+  /* Checkout column layout */
+  .checkout{display:grid;grid-template-columns:1fr 340px;gap:16px}
+  .address, .payment, .summary{background:white;padding:14px;border-radius:10px;box-shadow:0 8px 18px rgba(0,0,0,0.04)}
+  .progress{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+  .progress .step{flex:1;padding:10px;border-radius:8px;background:#f0f2f5;text-align:center;font-weight:600}
+  .progress .active{background:linear-gradient(90deg,var(--accent),#ffa48d);color:white}
+
+  /* Footer */
+  footer{margin-top:28px;padding:22px;text-align:center;color:#666;font-size:14px}
+
+  /* Responsive */
+  @media (max-width:900px){
+    .hero{flex-direction:column}
+    .checkout{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">TIN</div>
+      <div>
+        <h1>TAKE IT NOW</h1>
+        <p style="font-size:12px;margin-top:4px">where u wear the perfect outfit</p>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="search" role="search">
+        <input id="searchInput" placeholder="Search for dresses, shirts, shoes..." />
+      </div>
+
+      <button class="bag-btn" id="openBagBtn" title="Open Bag">
+        👜 Bag
+        <span class="bag-badge" id="bagCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="hero">
+      <div class="hero-left">
+        <h2>Fresh looks — curated for you</h2>
+        <p>Seasonal picks, best sellers & exclusive drops. Shop top brands and discover the perfect outfit.</p>
+      </div>
+      <div class="hero-right">
+        <img src="https://live.staticflickr.com/8253/9005346516_42fe736aab_z.jpg" alt="fashion-hero">
+      </div>
+    </div>
+
+    <!-- Products -->
+    <section>
+      <h3 style="margin:0 0 10px 0">Recommended for you</h3>
+      <div class="product-grid" id="productGrid">
+        <!-- JS will render product cards here -->
+      </div>
+    </section>
+
+    <!-- Checkout / Order steps area (visible during checkout) -->
+    <section style="margin-top:22px;">
+      <div id="checkoutArea" style="display:none;">
+        <div class="progress" id="orderProgress">
+          <div class="step active" data-step="cart">Cart</div>
+          <div class="step" data-step="address">Address</div>
+          <div class="step" data-step="payment">Payment</div>
+          <div class="step" data-step="confirm">Confirm</div>
+        </div>
+
+        <div class="Buy Now" id="checkoutFlow">
+          <!-- left: forms -->
+          <div>
+            <div class="address" id="addressSection" style="display:block;">
+              <h4>Delivery Address</h4>
+              <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+                <input id="inputName" placeholder="Full name" style="padding:8px;border-radius:6px;border:1px solid #ddd" />
+                <input id="inputPhone" placeholder="Phone number" style="padding:8px;border-radius:6px;border:1px solid #ddd" />
+                <input id="inputHouse" placeholder="House, Building, Company, etc." style="padding:8px;border-radius:6px;border:1px solid #ddd" />
+                <input id="inputCity" placeholder="City" style="padding:8px;border-radius:6px;border:1px solid #ddd" />
+                <input id="inputPincode" placeholder="Pincode / ZIP" style="padding:8px;border-radius:6px;border:1px solid #ddd" />
+                <div style="display:flex;gap:8px;align-items:center">
+                  <button class="btn btn-buy" id="toPaymentBtn">Continue to Payment</button>
+                  <button class="btn" id="backToCartFromAddress">Back to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="payment" id="paymentSection" style="display:none;">
+              <h4>Payment</h4>
+              <p class="small">Choose a payment method (this is a simulated checkout)</p>
+              <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px">
+                <label><input type="radio" name="pay" value="card" checked /> Credit / Debit Card</label>
+                <label><input type="radio" name="pay" value="upi" /> UPI</label>
+                <label><input type="radio" name="pay" value="cod" /> Cash on Delivery</label>
+
+                <div id="cardFields" style="display:block;margin-top:8px;display:flex;flex-direction:column;gap:8px">
+                  <input id="cardNumber" placeholder="Card Number" style="padding:8px;border-radius:6px;border:1px solid #ddd" />
+                  <div style="display:flex;gap:8px">
+                    <input id="exp" placeholder="MM/YY" style="padding:8px;border-radius:6px;border:1px solid #ddd;flex:1" />
+                    <input id="cvv" placeholder="CVV" style="padding:8px;border-radius:6px;border:1px solid #ddd;width:120px" />
+                  </div>
+                </div>
+
+                <div style="display:flex;gap:8px;align-items:center">
+                  <button class="btn btn-buy" id="payNowBtn">Pay & Place Order</button>
+                  <button class="btn" id="backToAddress">Back</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="confirmation" id="confirmSection" style="display:none;">
+              <h4>Order Confirmation</h4>
+              <div id="orderSummaryArea" style="margin-top:12px"></div>
+              <div style="margin-top:12px">
+                <button class="btn btn-buy" id="newOrderBtn">Shop More</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- right: order summary -->
+          <aside class="summary" id="summaryBox">
+            <h4>Order Summary</h4>
+            <div id="summaryItems" style="margin-top:12px"></div>
+            <div style="display:flex;justify-content:space-between;margin-top:12px;font-weight:700">
+              <div>Total</div>
+              <div id="summaryTotal">₹0</div>
+            </div>
+            <div style="margin-top:12px">
+              <button class="btn btn-buy" id="checkoutBtn">Proceed to Checkout</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © 2025 TAKE IT NOW — where u wear the perfect outfit · Built with ❤️
+    </footer>
+  </div>
+
+  <!-- Cart Modal / Overlay -->
+  <div class="overlay" id="overlay">
+    <div class="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <div class="cart-header">
+        <h3 id="cartTitle">Your Bag</h3>
+        <div>
+          <button class="btn" id="closeBagBtn">Close</button>
+        </div>
+      </div>
+
+      <div class="cart-list" id="cartList">
+        <!-- Items will be rendered here -->
+      </div>
+
+      <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div class="small">Secure checkout — no real payments are charged in this demo</div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn" id="clearBagBtn">Clear Bag</button>
+          <button class="btn btn-buy" id="goToCheckoutBtn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* ===========================
+   Product data (sample)
+   =========================== */
+const PRODUCTS = [
+  {
+    id: 'p1',
+    title: 'Classic White Shirt',
+    price: 799,
+    oldPrice: 1299,
+    img: 'https://imagescdn.peterengland.com/img/app/product/3/39678271-13768220.jpg?auto=format&w=390',
+    tags: ['Men','Shirt']
+  },
+  {
+    id: 'p2',
+    title: 'Blue Denim Jacket',
+    price: 2499,
+    oldPrice: 2999,
+    img: 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=aa8204227a4b3a37cdb8f5f9b1b2e8c0',
+    tags: ['Jacket','Unisex']
+  },
+  {
+    id: 'p3',
+    title: 'Women Floral Dress',
+    price: 1799,
+    oldPrice: 2199,
+    img: 'https://claura.in/cdn/shop/files/017A8404_1_1.jpg?v=1732947444',
+    tags: ['Women','Dress']
+  },
+  {
+    id: 'p4',
+    title: 'Sporty Sneakers',
+    price: 1999,
+    oldPrice: 2499,
+    img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSw4GNxcbtDqRFCKyepn9PWJThBGIz_Gqv2Lg&s',
+    tags: ['Shoes','Unisex']
+  },
+  {
+    id: 'p5',
+    title: 'Elegant Watch',
+    price: 3499,
+    oldPrice: 4299,
+    img: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=3e5d1ae7ddc7a5c1f2e9f3c5ea0c3f2e',
+    tags: ['Accessories']
+  },
+  {
+    id: 'p6',
+    title: 'Casual T-Shirt Pack',
+    price: 999,
+    oldPrice: 1299,
+    img: 'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=0e4d5d0f5b7c6f9bbd3c4a2a1f9f6c5b',
+    tags: ['Men','T-shirt']
+  },
+  {
+    id: 'p7',
+    title: 'Leather Belt',
+    price: 499,
+    oldPrice: 699,
+    img: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=3e5d1ae7ddc7a5c1f2e9f3c5ea0c3f2e',
+    tags: ['Accessories']
+  },
+  {
+    id: 'p8',
+    title: 'Chic Handbag',
+    price: 2999,
+    oldPrice: 3599,
+    img: 'https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcShYPR0gIhfqBsHW7fLBKkvxXvaVFtNTxjusCKmYsn8h_D2WwxX_STGqxWAPy-iR-KC0AB6iWs-Fc60TfGVt5D9YDC1yfNFJgMxtlSd4ySkpOm5dQnV9gAo8w',
+    tags: ['Women','Bag']
+  }
+];
+
+/* ===========================
+   Utilities & state
+   =========================== */
+const CART_KEY = 'takeitnow_cart_v1';
+let cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+
+/* Save cart to localStorage and update badge */
+function saveCart() {
+  localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  document.getElementById('bagCount').textContent = cart.reduce((s,i)=>s+i.qty,0);
+}
+
+/* Add product to cart */
+function addToCart(productId, opts = {}) {
+  const product = PRODUCTS.find(p=>p.id===productId);
+  if(!product) return;
+  const existing = cart.find(i=>i.id===productId && i.size===opts.size && i.color===opts.color);
+  if(existing){
+    existing.qty += opts.qty || 1;
+  } else {
+    cart.push({
+      id: productId,
+      title: product.title,
+      price: product.price,
+      img: product.img,
+      qty: opts.qty || 1,
+      size: opts.size || 'M',
+      color: opts.color || 'Default'
+    });
+  }
+  saveCart();
+  showToast(`${product.title} added to bag`);
+}
+
+/* Remove item */
+function removeFromCart(index) {
+  cart.splice(index,1);
+  saveCart();
+  renderCartList();
+  renderSummary();
+}
+
+/* Update quantity */
+function updateQty(index, qty) {
+  cart[index].qty = Math.max(1, qty);
+  saveCart();
+  renderCartList();
+  renderSummary();
+}
+
+/* Clear bag */
+function clearBag() {
+  cart = [];
+  saveCart();
+  renderCartList();
+  renderSummary();
+}
+
+/* Simple toast */
+function showToast(msg) {
+  const toast = document.createElement('div');
+  toast.textContent = msg;
+  toast.style.position='fixed';
+  toast.style.bottom='18px';
+  toast.style.left='50%';
+  toast.style.transform='translateX(-50%)';
+  toast.style.background=' rgba(0,0,0,0.85)';
+  toast.style.color='white';
+  toast.style.padding='10px 14px';
+  toast.style.borderRadius='8px';
+  toast.style.zIndex='1000';
+  document.body.appendChild(toast);
+  setTimeout(()=>{ toast.style.transition='opacity 0.4s'; toast.style.opacity='0';},1500);
+  setTimeout(()=>document.body.removeChild(toast),1900);
+}
+
+/* ===========================
+   Rendering functions
+   =========================== */
+function renderProducts(list = PRODUCTS) {
+  const grid = document.getElementById('productGrid');
+  grid.innerHTML = '';
+  list.forEach(p=>{
+    const div = document.createElement('div');
+    div.className='card';
+    div.innerHTML = `
+      <img src="${p.img}" alt="${escapeHtml(p.title)}" loading="lazy"/>
+      <h3>${escapeHtml(p.title)}</h3>
+      <div class="meta">
+        <div class="tags">${p.tags.join(' · ')}</div>
+        <div>
+          <div class="price">₹${p.price.toLocaleString()}</div>
+          <div class="old">₹${p.oldPrice.toLocaleString()}</div>
+        </div>
+      </div>
+      <div class="selects">
+        <select data-id="${p.id}" class="sizeSelect">
+          <option value="S">S</option><option value="M" selected>M</option><option value="L">L</option><option value="XL">XL</option>
+        </select>
+        <select data-id="${p.id}" class="colorSelect">
+          <option value="Default">Default</option><option value="Black">Black</option><option value="Blue">Blue</option><option value="Red">Red</option>
+        </select>
+        <input type="number" min="1" value="1" class="qtyInput" style="width:68px;padding:8px;border-radius:6px;border:1px solid #eee"/>
+      </div>
+      <div class="actions">
+        <button class="btn btn-buy" data-buy="${p.id}">Buy Now</button>
+        <button class="btn btn-bag" data-bag="${p.id}">Add to Bag</button>
+      </div>
+    `;
+    grid.appendChild(div);
+  });
+
+  // Attach listeners
+  document.querySelectorAll('[data-bag]').forEach(btn=>{
+    btn.onclick = (e)=>{
+      const id = btn.getAttribute('data-bag');
+      const card = btn.closest('.card');
+      const size = card.querySelector('.sizeSelect').value;
+      const color = card.querySelector('.colorSelect').value;
+      const qty = parseInt(card.querySelector('.qtyInput').value) || 1;
+      addToCart(id, {size, color, qty});
+    };
+  });
+  document.querySelectorAll('[data-buy]').forEach(btn=>{
+    btn.onclick = (e)=>{
+      const id = btn.getAttribute('data-buy');
+      const card = btn.closest('.card');
+      const size = card.querySelector('.sizeSelect').value;
+      const color = card.querySelector('.colorSelect').value;
+      const qty = parseInt(card.querySelector('.qtyInput').value) || 1;
+      addToCart(id, {size, color, qty});
+      openCart(); // show cart and proceed to checkout quickly
+    };
+  });
+}
+
+function renderCartList(){
+  const list = document.getElementById('cartList');
+  list.innerHTML = '';
+  if(cart.length === 0){
+    list.innerHTML = '<div style="padding:14px;color:#555">Your bag is empty. Add items to see them here.</div>';
+    document.getElementById('summaryItems').innerHTML = '<div class="small">No items</div>';
+    document.getElementById('summaryTotal').textContent = '₹0';
+    return;
+  }
+  cart.forEach((item, idx)=>{
+    const div = document.createElement('div');
+    div.className='cart-item';
+    div.innerHTML = `
+      <img src="${item.img}" alt="${escapeHtml(item.title)}"/>
+      <div style="flex:1">
+        <div style="font-weight:700">${escapeHtml(item.title)}</div>
+        <div class="small">Size: ${escapeHtml(item.size)} · Color: ${escapeHtml(item.color)}</div>
+        <div style="margin-top:8px;display:flex;gap:8px;align-items:center">
+          <div class="stepper">
+            <button class="btn" data-dec="${idx}">-</button>
+            <div class="qty">${item.qty}</div>
+            <button class="btn" data-inc="${idx}">+</button>
+          </div>
+          <div style="margin-left:12px;font-weight:700">₹${(item.price*item.qty).toLocaleString()}</div>
+        </div>
+      </div>
+      <div>
+        <button class="btn" data-remove="${idx}">Remove</button>
+      </div>
+    `;
+    list.appendChild(div);
+  });
+
+  // set listeners
+  list.querySelectorAll('[data-inc]').forEach(b=>{
+    b.onclick = ()=>{ updateQty(parseInt(b.getAttribute('data-inc')), cart[parseInt(b.getAttribute('data-inc'))].qty + 1); }
+  });
+  list.querySelectorAll('[data-dec]').forEach(b=>{
+    b.onclick = ()=>{ 
+      const i = parseInt(b.getAttribute('data-dec'));
+      const newQ = Math.max(1, cart[i].qty - 1);
+      updateQty(i, newQ);
+    }
+  });
+  list.querySelectorAll('[data-remove]').forEach(b=>{
+    b.onclick = ()=> {
+      removeFromCart(parseInt(b.getAttribute('data-remove')));
+    }
+  });
+}
+
+/* Summary box */
+function renderSummary(){
+  const box = document.getElementById('summaryItems');
+  const totalEl = document.getElementById('summaryTotal');
+  box.innerHTML = '';
+  if(cart.length === 0) {
+    box.innerHTML = '<div class="small">No items in bag</div>';
+    totalEl.textContent = '₹0';
+    return;
+  }
+  cart.forEach(it=>{
+    const row = document.createElement('div');
+    row.style.display='flex';
+    row.style.justifyContent='space-between';
+    row.style.marginBottom='8px';
+    row.innerHTML = `<div>${escapeHtml(it.title)} x ${it.qty}</div><div>₹${(it.price*it.qty).toLocaleString()}</div>`;
+    box.appendChild(row);
+  });
+  const total = cart.reduce((s,i)=>s + i.qty * i.price, 0);
+  totalEl.textContent = '₹' + total.toLocaleString();
+}
+
+/* ===========================
+   Cart modal controls
+   =========================== */
+const overlay = document.getElementById('overlay');
+document.getElementById('openBagBtn').addEventListener('click', openCart);
+document.getElementById('closeBagBtn').addEventListener('click', closeCart);
+document.getElementById('clearBagBtn').addEventListener('click', ()=>{ clearBag(); closeCart(); });
+document.getElementById('goToCheckoutBtn').addEventListener('click', ()=>{ closeCart(); startCheckout(); });
+
+function openCart(){
+  renderCartList();
+  saveCart();
+  overlay.style.display='flex';
+}
+function closeCart(){
+  overlay.style.display='none';
+}
+
+/* Checkout flow */
+function startCheckout(){
+  if(cart.length === 0){
+    showToast('Your bag is empty');
+    return;
+  }
+  document.getElementById('checkoutArea').style.display='block';
+  updateProgress('address');
+  renderSummary();
+  scrollToCheckout();
+}
+
+function updateProgress(step){
+  document.querySelectorAll('#orderProgress .step').forEach(el=>{
+    el.classList.remove('active');
+    if(el.getAttribute('data-step') === step) el.classList.add('active');
+  });
+  document.getElementById('addressSection').style.display = (step === 'address') ? 'block' : 'none';
+  document.getElementById('paymentSection').style.display = (step === 'payment') ? 'block' : 'none';
+  document.getElementById('confirmSection').style.display = (step === 'confirm') ? 'block' : 'none';
+}
+
+document.getElementById('checkoutBtn').addEventListener('click', ()=>{ startCheckout(); updateProgress('address'); });
+document.getElementById('toPaymentBtn').addEventListener('click', ()=>{
+  // validate minimal fields
+  const name = document.getElementById('inputName').value.trim();
+  const phone = document.getElementById('inputPhone').value.trim();
+  if(!name || !phone){ showToast('Please enter name and phone'); return; }
+  updateProgress('payment');
+  scrollToCheckout();
+});
+document.getElementById('backToCartFromAddress').addEventListener('click', ()=>{ updateProgress('cart'); document.getElementById('checkoutArea').style.display='none'; scrollToTop(); });
+
+document.getElementById('backToAddress').addEventListener('click', ()=>{ updateProgress('address'); scrollToCheckout(); });
+
+document.getElementById('payNowBtn').addEventListener('click', async ()=>{
+  // collect data
+  const payMethod = document.querySelector('input[name="pay"]:checked').value;
+  const orderData = {
+    cart,
+    address: {
+      name: document.getElementById('inputName').value,
+      phone: document.getElementById('inputPhone').value,
+      house: document.getElementById('inputHouse').value,
+      city: document.getElementById('inputCity').value,
+      pincode: document.getElementById('inputPincode').value,
+    },
+    payment: { method: payMethod },
+    total: cart.reduce((s,i)=>s + i.price*i.qty,0)
+  };
+
+  // If the page is served via PHP, try to POST to the current file's endpoint
+  let serverResponse = null;
+  try {
+    const resp = await fetch(window.location.pathname + '?action=submit_order', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify(orderData)
+    });
+    serverResponse = await resp.json();
+  } catch (err) {
+    // no server — fallback to simulated response
+    serverResponse = { status:'success', orderId: 'SIM' + Math.random().toString(36).slice(2,10), message: 'Simulated order (no PHP server detected)' };
+  }
+
+  if(serverResponse && serverResponse.status === 'success'){
+    updateProgress('confirm');
+    const area = document.getElementById('orderSummaryArea');
+    area.innerHTML = `
+      <div style="padding:12px;border-radius:8px;background:#f7f7f9">
+        <div>Order ID: <strong>${serverResponse.orderId}</strong></div>
+        <div style="margin-top:8px">Total: <strong>₹${orderData.total.toLocaleString()}</strong></div>
+        <div class="small" style="margin-top:8px">We have received your order. (This is a demo confirmation.)</div>
+      </div>
+    `;
+    // clear cart after order success
+    clearBag();
+    renderSummary();
+    scrollToCheckout();
+  } else {
+    showToast('Failed to place order — try again.');
+  }
+});
+
+document.getElementById('newOrderBtn').addEventListener('click', ()=>{
+  document.getElementById('checkoutArea').style.display = 'none';
+  updateProgress('cart');
+  scrollToTop();
+});
+
+/* Helpers */
+function scrollToCheckout(){
+  document.getElementById('checkoutArea').scrollIntoView({behavior:'smooth'});
+}
+function scrollToTop(){ window.scrollTo({top:0,behavior:'smooth'}); }
+function scrollToTopInstant(){ window.scrollTo(0,0); }
+
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];}); }
+
+/* Search box */
+document.getElementById('searchInput').addEventListener('input', (e)=>{
+  const q = e.target.value.trim().toLowerCase();
+  const filtered = PRODUCTS.filter(p=> p.title.toLowerCase().includes(q) || p.tags.join(' ').toLowerCase().includes(q));
+  renderProducts(filtered);
+});
+
+/* wire bag count on load */
+saveCart();
+
+/* initial render */
+renderProducts(PRODUCTS);
+renderSummary();
+
+/* render summary items into checkout summary box */
+function renderSummaryBox(){
+  // Summary already handled in renderSummary called elsewhere; keep compatibility
+}
+
+/* Make cart modal closable by clicking outside */
+overlay.addEventListener('click', (e)=>{
+  if(e.target === overlay) closeCart();
+});
+
+/* keyboard escape */
+document.addEventListener('keydown', (e)=>{
+  if(e.key === 'Escape') closeCart();
+});
+</script>
+</body>
+</html>
